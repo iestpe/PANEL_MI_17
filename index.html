@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel de Instrucción Mi-17</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>PANEL DE INSTRUCCIÓN DEL HELICÓPTERO MI-17</h1>
+
+  <div class="panel-container">
+    <img src="11.jpeg" usemap="#panel11" class="panel-img" alt="Panel 11">
+    <img src="12.jpeg" usemap="#panel12" class="panel-img" alt="Panel 12">
+    <img src="13.jpeg" usemap="#panel13" class="panel-img" alt="Panel 13">
+  </div>
+
+  <!-- MAPAS INTERACTIVOS -->
+
+  <!-- Panel 100 -->
+  <map name="panel11">
+    <area shape="circle" coords="115,170,20" onclick="mostrarNumero(30)" alt="30">
+    <area shape="circle" coords="345,50,30" onclick="mostrarNumero(31)" alt="31">
+    <area shape="circle" coords="235,225,30" onclick="mostrarNumero(33)" alt="33">
+    <area shape="circle" coords="340,155,37" onclick="mostrarNumero(34)" alt="34">
+    <area shape="circle" coords="198,80,30" onclick="mostrarNumero(35)" alt="35">
+    <area shape="circle" coords="270,80,30" onclick="mostrarNumero(36)" alt="36">
+    <area shape="circle" coords="420,55,40" onclick="mostrarNumero(37)" alt="37">
+    <area shape="circle" coords="170,140,30" onclick="mostrarNumero(38)" alt="38">
+    <area shape="circle" coords="240,155,30" onclick="mostrarNumero(39)" alt="39">
+    <area shape="circle" coords="170,210,30" onclick="mostrarNumero(40)" alt="40">
+    <area shape="circle" coords="335,263,25" onclick="mostrarNumero(41)" alt="41">
+    <area shape="circle" coords="438,153,28" onclick="mostrarNumero(42)" alt="42">
+    <area shape="rect" coords="73,195,130,230" onclick="mostrarNumero(43)" alt="43">
+    <area shape="rect" coords="75,250,180,290" onclick="mostrarNumero(44)" alt="44">
+    <area shape="rect" coords="190,250,300,290" onclick="mostrarNumero(45)" alt="45">
+    <area shape="rect" coords="5,230,60,290" onclick="mostrarNumero(46)" alt="46">
+    <area shape="rect" coords="5,300,60,370" onclick="mostrarNumero(47)" alt="47">
+  </map>
+
+  <!-- Panel 101 -->
+  <map name="panel12">
+    <area shape="circle" coords="90,105,50" onclick="mostrarNumero(2)" alt="2">
+    <area shape="circle" coords="190,105,35" onclick="mostrarNumero(3)" alt="3">
+    <area shape="circle" coords="300,102,45" onclick="mostrarNumero(4)" alt="4">
+    <area shape="circle" coords="400,102,45" onclick="mostrarNumero(5)" alt="5">
+    <area shape="rect" coords="100,190,250,250" onclick="mostrarNumero(6)" alt="6">
+    <area shape="rect" coords="280,220,340,330" onclick="mostrarNumero(7)" alt="7">
+    <area shape="rect" coords="363,230,435,290" onclick="mostrarNumero(8)" alt="8">
+    <area shape="circle" coords="170,290,110,310" onclick="mostrarNumero(9)" alt="9">
+    <area shape="rect" coords="360,310,450,500" onclick="mostrarNumero(10)" alt="10">
+    <area shape="rect" coords="280,360,350,500" onclick="mostrarNumero(11)" alt="11">
+    <area shape="rect" coords="30,460,290,500" onclick="mostrarNumero(12)" alt="12">
+  </map>
+
+  <!-- Panel 102 -->
+  <map name="panel13">
+    <area shape="circle" coords="40,40,30" onclick="mostrarNumero(20)" alt="20">
+    <area shape="circle" coords="50,124,25" onclick="mostrarNumero(21)" alt="21">
+    <area shape="circle" coords="47,200,30" onclick="mostrarNumero(22)" alt="22">
+    <area shape="circle" coords="150,40,30" onclick="mostrarNumero(23)" alt="23">
+    <area shape="circle" coords="44,273,20" onclick="mostrarNumero(24)" alt="24">
+    <area shape="circle" coords="110,260,29" onclick="mostrarNumero(25)" alt="25">
+    <area shape="circle" coords="150,150,40" onclick="mostrarNumero(26)" alt="26">
+    <area shape="circle" coords="253,150,28" onclick="mostrarNumero(27)" alt="27">
+    <area shape="circle" coords="179,256,33" onclick="mostrarNumero(28)" alt="28">
+    <area shape="circle" coords="320,120,30" onclick="mostrarNumero(29)" alt="29">
+    <area shape="rect" coords="237,195,320,280" onclick="mostrarNumero(13)" alt="13">
+    <area shape="circle" coords="370,190,26" onclick="mostrarNumero(32)" alt="32">
+    <area shape="circle" coords="365,270,23" onclick="mostrarNumero(14)" alt="14">
+    <area shape="rect" coords="410,240,500,340" onclick="mostrarNumero(15)" alt="15">
+  </map>
+
+  <div id="resultado"></div>
+
+  <!-- ✅ UN SOLO BOTÓN (aparece solo cuando corresponde) -->
+  <div id="botonAccion" class="boton-container" style="display:none;">
+    <a id="linkAccion" class="btn-ingresar" href="#" target="_blank" rel="noopener">
+      INGRESAR
+    </a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

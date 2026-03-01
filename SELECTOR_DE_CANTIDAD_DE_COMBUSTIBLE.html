@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SELECTOR DE CANTIDAD DE COMBUSTIBLE</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(circle at top, #eef6ff, #ffffff);
+      zoom: 80%;
+      color:#08304a;
+    }
+
+    header{
+      position: relative;
+      text-align:center;
+      padding: 34px 20px 8px 20px;
+    }
+
+    header h1{
+      margin:0;
+      font-size: 46px;
+      letter-spacing: 1px;
+      color:#003366;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .btn-volver{
+      position:absolute;
+      right: 230px;
+      top: 50px;
+      background:#004080;
+      color:#fff;
+      text-decoration:none;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 10px;
+      transition: .25s;
+      box-shadow: 0 8px 16px rgba(0,0,0,.18);
+    }
+    .btn-volver:hover{ transform: scale(1.05); background:#002b5c; }
+
+    /* LAYOUT */
+    .layout{
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      gap: 44px;
+      padding: 26px 22px 46px 22px;
+      flex-wrap: wrap;
+    }
+
+    .card{
+      background:#fff;
+      border-radius: 16px;
+      box-shadow: 0 12px 26px rgba(0,0,0,.14);
+      padding: 18px;
+    }
+
+    /* IZQUIERDA: selector */
+    .selector-wrap{
+      width: 720px;
+      text-align:center;
+    }
+
+    .stack{
+      position: relative;
+      width: 720px;
+      height: 560px;
+      margin: 0 auto;
+      user-select:none;
+    }
+
+    /* base */
+    #indicador1{
+      position:absolute;
+      left:0;
+      top:0;
+      width: 720px;
+      height:auto;
+      z-index: 1;
+      border-radius: 14px;
+    }
+
+    /* encima (con aguja blanca incluida) */
+    #indicador{
+      position:absolute;
+      left:47%;
+      top:62%;
+      width: 240px;
+      height: 150px;
+      transform: translate(50%, 10%) rotate(390deg);
+      transform-origin: 50% 50%;
+      z-index: 10;
+      border-radius: 999px;
+      box-shadow: 0 10px 22px rgba(0,0,0,.18);
+      transition: transform .35s ease;
+      cursor: pointer;
+    }
+
+    /* Área clic central (invisible) */
+    .hit{
+      position:absolute;
+      left:47%;
+      top:62%;
+      width: 400px;
+      height: 400px;
+      transform: translate(-50%, -50%);
+      border-radius: 0;
+      cursor: pointer;
+      background: rgba(0,0,0,0);
+      z-index: 3;
+    }
+
+    .estado{
+      margin-top: 14px;
+      font-size: 22px;
+      font-weight: 900;
+      color:#004080;
+      letter-spacing: .8px;
+    }
+
+    .hint{
+      margin-top: 6px;
+      font-size: 15px;
+      color:#1c4b6a;
+    }
+
+    /* DERECHA: resultados */
+    .resultado-wrap{
+      width: 560px;
+      min-height: 560px;
+    }
+
+    .result-title{
+      text-align:center;
+      margin: 0 0 12px 0;
+      font-size: 22px;
+      font-weight: 900;
+      color:#003366;
+    }
+
+    /* ✅ NUEVO: nombre/título de la visualización */
+    .nombre-tanque{
+      text-align:center;
+      font-size: 18px;
+      font-weight: 900;
+      color:#004080;
+      margin: 6px 0 14px 0;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
+    .result-grid{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content:center;
+      align-items:flex-start;
+    }
+
+    /* ✅ NUEVO: tarjeta con nombre + imagen */
+    .item{
+      text-align:center;
+    }
+    .item .etiqueta{
+      font-weight: 900;
+      color:#003366;
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      text-transform: uppercase;
+    }
+
+    /* modo normal: imagen grande */
+    .img-grande{
+      width: 520px;
+      height:auto;
+      border-radius: 14px;
+      box-shadow: 0 12px 22px rgba(0,0,0,.16);
+      background:#fff;
+    }
+
+    /* modo TOTAL: imágenes pequeñas ordenadas */
+    .img-pequena{
+      width: 245px;
+      height:auto;
+      border-radius: 14px;
+      box-shadow: 0 10px 18px rgba(0,0,0,.14);
+      background:#fff;
+    }
+
+    .vacio{
+      text-align:center;
+      font-size: 18px;
+      color:#5b6b77;
+      padding: 18px 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1250px){
+      .selector-wrap, .resultado-wrap{ width: 92vw; }
+      .stack{ width: 92vw; height: 78vw; max-width: 720px; max-height: 560px; }
+      #indicador1{ width: 92vw; max-width: 720px; }
+      #indicador{ width: 78vw; height: 78vw; max-width: 600px; max-height: 600px; }
+      .img-grande{ width: 88vw; max-width: 520px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>SELECTOR DE CANTIDAD DE COMBUSTIBLE</h1>
+    <a class="btn-volver" href="index.html">⟵ VOLVER</a>
+  </header>
+
+  <section class="layout">
+
+    <!-- IZQUIERDA: selector superpuesto -->
+    <div class="card selector-wrap">
+      <div class="stack">
+        <img id="indicador1" src="indicador1.png" alt="Panel base">
+        <img id="indicador" src="indicador.png" alt="Selector (click para girar)">
+        <div class="hit" onclick="siguienteModo()" title="Click para girar"></div>
+      </div>
+
+      <div class="estado" id="estadoTexto">MODO: OFF</div>
+      <div class="hint">Haz click en el centro para cambiar: OFF → TOTAL→ EXT L → EXT R → SERV → EXTRA </div>
+
+      <audio id="audioClick" src="click.mp3" preload="auto"></audio>
+    </div>
+
+    <!-- DERECHA: resultados -->
+    <div class="card resultado-wrap">
+     
+
+      <!-- ✅ NUEVO: aquí aparece el nombre del tanque seleccionado -->
+      <div id="nombreTanque" class="nombre-tanque"></div>
+
+      <div id="resultado" class="result-grid"></div>
+      <div id="vacio" class="vacio">(OFF)</div>
+    </div>
+
+  </section>
+
+  <script>
+    const modos = ["OFF", "TOTAL","EXT L", "EXT R", "SERV", "EXTRA"];
+    let idx = 0;
+
+    const angulo = {
+      "OFF": 360,
+      "EXT L": 460,
+      "EXT R": 520,
+      "SERV": 565,
+      "EXTRA": 600,
+      "TOTAL": 400,
+    };
+
+    function sonar(){
+      const audio = document.getElementById("audioClick");
+      audio.currentTime = 0;
+      audio.play();
+    }
+
+    function limpiarResultado(){
+      document.getElementById("resultado").innerHTML = "";
+    }
+
+    // ✅ NUEVO: Mostrar imagen con nombre arriba
+    function mostrarImagenConNombre(src, nombre, clase){
+      const cont = document.createElement("div");
+      cont.className = "item";
+
+      const etiqueta = document.createElement("div");
+      etiqueta.className = "etiqueta";
+      etiqueta.textContent = nombre;
+
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = nombre;
+      img.className = clase;
+
+      cont.appendChild(etiqueta);
+      cont.appendChild(img);
+
+      document.getElementById("resultado").appendChild(cont);
+    }
+
+    function aplicarModo(modo){
+      document.getElementById("estadoTexto").textContent = "MODO: " + modo;
+
+      const dial = document.getElementById("indicador");
+      dial.style.transform = `translate(-50%, -50%) rotate(${angulo[modo]}deg)`;
+
+      const vacio = document.getElementById("vacio");
+      const nombreTanque = document.getElementById("nombreTanque");
+
+      limpiarResultado();
+
+      if(modo === "OFF"){
+        vacio.style.display = "block";
+        nombreTanque.textContent = "";
+        return;
+      }
+
+      vacio.style.display = "none";
+
+      // ✅ Mostrar título general según modo
+      if(modo === "EXT L"){
+        nombreTanque.textContent = "TANQUES LATERALES (EXT L)";
+        mostrarImagenConNombre("tanque laterales.jpeg");
+
+      } else if(modo === "EXT R"){
+        nombreTanque.textContent = "TANQUES LATERALES (EXT R)";
+        mostrarImagenConNombre("tanque laterales.jpeg");
+
+      } else if(modo === "SERV"){
+        nombreTanque.textContent = "TANQUE PRINCIPAL (SERV)";
+        mostrarImagenConNombre("tanque principal.jpg");
+
+      } else if(modo === "EXTRA"){
+        nombreTanque.textContent = "TANQUE AUXILIAR (EXTRA)";
+        mostrarImagenConNombre("tanque auxiliar.jpeg");
+
+      } else if(modo === "TOTAL"){
+        nombreTanque.textContent = "TOTAL (TODOS LOS TANQUES)";
+        mostrarImagenConNombre("tanque laterales.jpeg", "Tanques Laterales", "img-pequena");
+        mostrarImagenConNombre("tanque principal.jpg", "Tanque Principal", "img-pequena");
+        mostrarImagenConNombre("tanque auxiliar.jpeg", "Tanque Auxiliar", "img-pequena");
+      }
+    }
+
+    function siguienteModo(){
+      sonar();
+      idx++;
+      if(idx >= modos.length) idx = 0;
+      aplicarModo(modos[idx]);
+    }
+
+    aplicarModo("OFF");
+  </script>
+
+</body>
+</html>
